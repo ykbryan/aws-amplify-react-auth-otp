@@ -9,6 +9,11 @@ exports.handler = (event, context, callback) => {
 
   // Set the phone number as verified if it is in the request
   if (event.request.userAttributes.hasOwnProperty('phone_number')) {
+    const phoneNumber = event.request.userAttributes.phone_number;
+    if (phoneNumber && phoneNumber.length > 15) {
+      callback(new Error('Phone number must be 15 characters or less'));
+      return;
+    }
     event.response.autoVerifyPhone = true;
   }
 
